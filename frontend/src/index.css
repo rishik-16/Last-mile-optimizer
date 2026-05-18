@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import 'leaflet/dist/leaflet.css';
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-base:    #04060f;
+  --bg-panel:   #080d1a;
+  --bg-card:    #0d1426;
+  --bg-hover:   #111d35;
+  --border:     #1a2540;
+  --border-lit: #243050;
+  --accent:     #3b82f6;
+  --accent-glow:#1d4ed8;
+  --green:      #22c55e;
+  --amber:      #f59e0b;
+  --red:        #ef4444;
+  --purple:     #a855f7;
+  --cyan:       #06b6d4;
+  --text-1:     #f1f5f9;
+  --text-2:     #94a3b8;
+  --text-3:     #475569;
+}
+
+html, body, #root { height: 100%; font-family: 'Inter', sans-serif; background: var(--bg-base); color: var(--text-1); overflow: hidden; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-panel); }
+::-webkit-scrollbar-thumb { background: var(--border-lit); border-radius: 4px; }
+
+/* Leaflet dark overrides */
+.leaflet-container { background: #060a14 !important; }
+.leaflet-tile { filter: brightness(0.7) saturate(0.4) hue-rotate(200deg); }
+.leaflet-control-attribution { display: none !important; }
+.leaflet-control-zoom a { background: var(--bg-card) !important; color: var(--text-2) !important; border-color: var(--border) !important; }
+.leaflet-control-zoom a:hover { background: var(--bg-hover) !important; color: var(--text-1) !important; }
+
+/* Agent marker */
+.agent-marker { width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.3); transition: all 0.4s ease; }
+.agent-marker.idle            { background: var(--green); box-shadow: 0 0 6px var(--green); }
+.agent-marker.assigned        { background: var(--amber); box-shadow: 0 0 6px var(--amber); }
+.agent-marker.en_route_to_pickup   { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+.agent-marker.en_route_to_delivery { background: var(--purple); box-shadow: 0 0 6px var(--purple); }
+.agent-marker.offline         { background: var(--text-3); }
+
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.7;transform:scale(1.15)} }
+.pulse { animation: pulse 2s infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 1s linear infinite; }

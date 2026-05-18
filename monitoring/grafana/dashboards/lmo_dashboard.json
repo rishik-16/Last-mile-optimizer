@@ -1,0 +1,58 @@
+{
+  "title": "Last-Mile Optimizer",
+  "uid": "lmo-main",
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1, "type": "stat", "title": "Active Agents",
+      "gridPos": {"h": 4, "w": 4, "x": 0, "y": 0},
+      "targets": [{"expr": "lmo_active_agents", "legendFormat": "Agents"}]
+    },
+    {
+      "id": 2, "type": "stat", "title": "Agent Idle Ratio",
+      "gridPos": {"h": 4, "w": 4, "x": 4, "y": 0},
+      "targets": [{"expr": "lmo_agent_idle_ratio", "legendFormat": "Idle %"}]
+    },
+    {
+      "id": 3, "type": "stat", "title": "SLA Breaches",
+      "gridPos": {"h": 4, "w": 4, "x": 8, "y": 0},
+      "targets": [{"expr": "sum(lmo_sla_breaches_total)", "legendFormat": "Breaches"}],
+      "fieldConfig": {"defaults": {"color": {"mode": "thresholds"}, "thresholds": {"steps": [{"color": "green", "value": 0}, {"color": "red", "value": 10}]}}}
+    },
+    {
+      "id": 4, "type": "stat", "title": "Dispatch Latency P95",
+      "gridPos": {"h": 4, "w": 4, "x": 12, "y": 0},
+      "targets": [{"expr": "histogram_quantile(0.95, lmo_dispatch_latency_seconds_bucket) * 1000", "legendFormat": "ms"}]
+    },
+    {
+      "id": 5, "type": "timeseries", "title": "Orders per Minute",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 4},
+      "targets": [{"expr": "rate(lmo_orders_total[1m]) * 60", "legendFormat": "{{status}}"}]
+    },
+    {
+      "id": 6, "type": "timeseries", "title": "Dispatch Latency",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 4},
+      "targets": [
+        {"expr": "histogram_quantile(0.50, rate(lmo_dispatch_latency_seconds_bucket[5m])) * 1000", "legendFormat": "p50 ms"},
+        {"expr": "histogram_quantile(0.95, rate(lmo_dispatch_latency_seconds_bucket[5m])) * 1000", "legendFormat": "p95 ms"},
+        {"expr": "histogram_quantile(0.99, rate(lmo_dispatch_latency_seconds_bucket[5m])) * 1000", "legendFormat": "p99 ms"}
+      ]
+    },
+    {
+      "id": 7, "type": "timeseries", "title": "WebSocket Connections",
+      "gridPos": {"h": 6, "w": 8, "x": 0, "y": 12},
+      "targets": [{"expr": "lmo_websocket_connections", "legendFormat": "Connections"}]
+    },
+    {
+      "id": 8, "type": "timeseries", "title": "Redis Stream Lag",
+      "gridPos": {"h": 6, "w": 8, "x": 8, "y": 12},
+      "targets": [{"expr": "lmo_redis_stream_lag_messages", "legendFormat": "Unprocessed messages"}]
+    },
+    {
+      "id": 9, "type": "timeseries", "title": "HTTP Request Rate",
+      "gridPos": {"h": 6, "w": 8, "x": 16, "y": 12},
+      "targets": [{"expr": "rate(http_requests_total[1m])", "legendFormat": "{{handler}} {{status_code}}"}]
+    }
+  ]
+}
