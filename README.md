@@ -1,16 +1,10 @@
 <div align="center">
 
-<img src="https://img.shields.io/badge/Status-Live%20Demo%20Ready-22c55e?style=for-the-badge&logo=statuspage&logoColor=white" />
-<img src="https://img.shields.io/badge/Stack-FastAPI%20%7C%20React%20%7C%20PostgreSQL%20%7C%20Redis-3b82f6?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Semester-5th%20Year%20AI%2FDS-a855f7?style=for-the-badge" />
-
 # ⚡ Last-Mile Delivery Route Optimizer
 
 ### Real-time logistics intelligence platform for urban delivery networks
 
 *Solving India's ₹2.3 trillion last-mile delivery inefficiency problem — one route at a time.*
-
-![Dashboard Preview](docs/dashboard-preview.png)
 
 </div>
 
